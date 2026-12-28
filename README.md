@@ -1,21 +1,56 @@
 # dotfiles
 
-This repository contains my personal dotfiles, configuration files, and setup scripts for various applications and environments.
+Personal configuration files and environment settings.
+
+
+## Requirements
+
+- [Git](https://git-scm.com/)
+- [GNU Stow](https://www.gnu.org/software/stow/)
+
+## Structure
+
+Each top-level directory is a Stow package mirroring `$HOME`.
 
 ## Setup
 
-- option 1 (at root directory):
+1. Clone the repository
 
-```bash
-git clone https://github.com/ariefrahmanna/dotfiles.git ~/dotfiles/
-cd ~/dotfiles/
-stow .
+```sh
+git clone https://github.com/some-user-name/dotfiles.git ~/dotfiles
+cd ~/dotfiles
 ```
 
-- option 2 (anywhere):
+2. Prepare target directories
 
-```bash
-git clone https://github.com/ariefrahmanna/dotfiles.git
-cd dotfiles/
-stow -t ~ .
+Pre-create ~/.config so Stow links individual app folders (~/.config/nvim) instead of folding the entire directory:
+
+```sh
+mkdir -p ~/.config
+```
+
+3. Preview and stow packages
+
+Run a dry run (`-n`) first:
+
+```sh
+stow -n -v -t ~ */
+```
+
+If everything looks clean, apply the symlinks:
+
+```sh
+stow -v -t ~ */
+```
+
+## Updating & Unstowing
+
+```sh
+cd ~/dotfiles
+
+# Restow after adding or moving files inside a package
+stow -R -v -t ~ <package>
+
+# Remove symlinks for a package
+stow -D -v -t ~ <package>
 ```

@@ -40,11 +40,8 @@ node_modules/
 .ssh/
 *.pem
 
-# Personal directories (not related to dotfiles)
-Documents/
-codez/
-
 # Miscellaneous
+/.editorconfig
 .oh-my-zsh/
 .tmux/
 .vim/

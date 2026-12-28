@@ -36,6 +36,9 @@ node_modules/
 .viminfo
 .zcompdump*
 
+# Neovim
+lazy-lock.json
+
 # Sensitive files
 .ssh/
 *.pem

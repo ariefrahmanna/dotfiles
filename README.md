@@ -43,6 +43,12 @@ If everything looks clean, apply the symlinks:
 stow -v -t ~ */
 ```
 
+Or stow only specific packages:
+
+```sh
+stow -v -t ~ nvim zsh ...
+```
+
 ## Updating & Unstowing
 
 ```sh

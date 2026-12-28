@@ -1,25 +1,24 @@
-# Comments and blank lines are allowed.
-
-RCS
-.+,v
-
-CVS
-\.\#.+       # CVS conflict files / emacs lock files
-\.cvsignore
-
+# Version control
+\.git
+\.gitignore
+\.gitmodules
+\.gitkeep$
 \.svn
 _darcs
 \.hg
 
-\.git
-\.gitignore
-\.gitmodules
-
+# Editor Artifacts
 .+~          # emacs backup files
 \#.*\#       # emacs autosave files
 
+# macOS artifacts
+\.DS_Store
+
+# Documentation (top-level only)
 ^/README.*
 ^/LICENSE.*
 ^/COPYING
 
+# Stow's own files
 .stow-global-ignore
+.stowrc

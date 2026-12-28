@@ -13,14 +13,12 @@ shopt -s checkwinsize
 
 # --- Prompt ---
 git_prompt() {
-    local branch flags ahead behind
+    command -v git >/dev/null 2>&1 || return
+
+    local branch flags="" ahead behind
     branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || return
-    flags=""
 
-    git diff --quiet --ignore-submodules 2>/dev/null || flags+="*"
-    git diff --cached --quiet --ignore-submodules 2>/dev/null || flags+="+"
-    [ -n "$(git ls-files --others --exclude-standard 2>/dev/null)" ] && flags+="?"
-
+    # Upstream divergence
     if read -r behind ahead < <(git rev-list --left-right --count '@{u}...HEAD' 2>/dev/null); then
         [ "${ahead:-0}" -gt 0 ] && flags+="↑${ahead}"
         [ "${behind:-0}" -gt 0 ] && flags+="↓${behind}"
@@ -29,7 +27,7 @@ git_prompt() {
     printf ' (%s%s)' "$branch" "$flags"
 }
 
-PS1='\[\033[1;92m\]\u\[\033[0m\]@\[\033[1;94m\]\h \[\033[1;93m\]\w\[\033[1;96m\]$(git_prompt)\[\033[0m\]\n\[\033[1;97m\]\$ \[\033[0m\]'
+PS1="\[\033[1;92m\]\u\[\033[0m\]@\[\033[1;94m\]\h \[\033[1;93m\]\w\[\033[1;96m\]\$(git_prompt)\[\033[0m\]\n\[\033[1;97m\]\$ \[\033[0m\]"
 
 # --- Colors & Aliases ---
 if [ -x /usr/bin/dircolors ]; then
@@ -37,10 +35,6 @@ if [ -x /usr/bin/dircolors ]; then
     alias ls='ls --color=auto'
     alias grep='grep --color=auto'
 fi
-
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
 
 # --- Aliases ---
 if [ -f ~/.bash_aliases ]; then

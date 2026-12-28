@@ -22,3 +22,6 @@ vim.keymap.set("n", "<C-n>", "<cmd>tabnew<CR>")
 vim.keymap.set("n", "<Tab>", "<Cmd>BufferLineCycleNext<CR>")
 vim.keymap.set("n", "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>")
 vim.keymap.set("n", "<A-c>", "<Cmd>bdelete<CR>")
+
+-- Close notification (for the plugin noice.nvim)
+vim.keymap.set("n", "<Esc>", "<Cmd>Noice dismiss<CR>")

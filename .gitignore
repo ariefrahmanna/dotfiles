@@ -41,7 +41,6 @@ node_modules/
 *.pem
 
 # Miscellaneous
-/.editorconfig
 .oh-my-zsh/
 .tmux/
 .vim/

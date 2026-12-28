@@ -20,7 +20,7 @@ return {
       'javascript',
       'jsdoc',
       'json',
-      'latex',
+      -- 'latex',
       'lua',
       'luadoc',
       'luap',

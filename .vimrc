@@ -5,6 +5,9 @@ set numberwidth=5
 highlight LineNrAbove ctermfg=grey
 highlight LineNrBelow ctermfg=grey
 
+set clipboard=unnamedplus
+set shortmess-=S
+
 " Set default tab behavior (spaces instead of tabs)
 set expandtab
 set tabstop=2           " Number of spaces a tab character represents
@@ -72,32 +75,21 @@ command! Tabs2 set et ts=2 sw=2 sts=2
 command! Tabs4 set et ts=4 sw=4 sts=4
 
 " Normal mode keybindings
-nnoremap <C-j> <C-d>
-nnoremap <C-k> <C-u>
-nnoremap <C-l> W
-nnoremap <C-h> B
-nnoremap <C-Tab> gt
-nnoremap <C-S-Tab> gT
-nnoremap <Esc> :nohlsearch<CR>
+nnoremap <Esc> <Cmd>nohlsearch<CR>
 nnoremap dd "_dd
 nnoremap p "+p
 nnoremap P "+P
-nnoremap <leader>rc :RemoveCR<CR>
-nnoremap <C-n> :tabnew<CR>:e.<CR>
-nnoremap <C-w> :q<CR>
-nnoremap <Tab> :tabnext<CR>
-nnoremap <S-Tab> :tabprev<CR>
+nnoremap <C-n> <Cmd>tabnew<CR>
+nnoremap <Tab> <Cmd>tabnext<CR>
+nnoremap <S-Tab> <Cmd>tabprev<CR>
 
 " Insert mode keybindings
 inoremap <C-S> <Esc><cmd>w<CR>a
 inoremap <C-E> <Esc>A
 
 " Visual mode keybindings
-vnoremap <Tab> >
-vnoremap <S-Tab> <
-vnoremap <C-l> W
-vnoremap <C-h> B
-vnoremap <C-e> $
+vnoremap <Tab> >gv
+vnoremap <S-Tab> <gv
 vnoremap d "_d
 vnoremap x "+x
 vnoremap y "+y

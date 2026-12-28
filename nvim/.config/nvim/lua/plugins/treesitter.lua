@@ -1,6 +1,7 @@
 -- Highlight, edit, and navigate code
 return {
   'nvim-treesitter/nvim-treesitter',
+  branch = 'master',
   lazy = false,
   build = ':TSUpdate',
   opts = {
@@ -12,6 +13,9 @@ return {
       'bash',
       'c',
       'diff',
+      'dockerfile',
+      'editorconfig',
+      'gitignore',
       'html',
       'javascript',
       'jsdoc',
@@ -22,10 +26,13 @@ return {
       'luap',
       'markdown',
       'markdown_inline',
+      'powershell',
       'printf',
       'python',
       'query',
       'regex',
+      'rust',
+      'terraform',
       'toml',
       'tsx',
       'typescript',
@@ -35,4 +42,7 @@ return {
       'yaml',
     },
   },
+  config = function(_, opts)
+    require('nvim-treesitter.configs').setup(opts)
+  end,
 }

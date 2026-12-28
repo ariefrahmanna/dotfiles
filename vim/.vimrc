@@ -1,6 +1,7 @@
 " Set line numbers
 set number
 set relativenumber
+set nowrap
 set numberwidth=5
 highlight LineNrAbove ctermfg=grey
 highlight LineNrBelow ctermfg=grey

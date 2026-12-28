@@ -13,3 +13,9 @@ vim.api.nvim_create_autocmd('FileType', {
     vim.treesitter.start(args.buf)
   end,
 })
+
+vim.api.nvim_create_autocmd("VimEnter", {
+  callback = function()
+    Snacks.explorer({ enter = false })
+  end,
+})

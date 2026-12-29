@@ -14,6 +14,9 @@ vim.keymap.set("n", "<C-n>", "<cmd>tabnew<CR>")
 vim.keymap.set("v", "<Tab>", ">gv")
 vim.keymap.set("v", "<S-Tab>", "<gv")
 
+-- Delete overlapping keymap
+vim.keymap.del('n', 'gc')
+
 -- Tabs (for the plugin bufferline.nvim)
 vim.keymap.set("n", "<Tab>", "<Cmd>BufferLineCycleNext<CR>")
 vim.keymap.set("n", "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>")

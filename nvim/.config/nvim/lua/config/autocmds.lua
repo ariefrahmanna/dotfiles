@@ -7,6 +7,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   end,
 })
 
+-- Render markdown file
 vim.api.nvim_create_autocmd('FileType', {
   pattern = 'markdown',
   callback = function(args)
@@ -14,10 +15,9 @@ vim.api.nvim_create_autocmd('FileType', {
   end,
 })
 
---[[
-vim.api.nvim_create_autocmd("VimEnter", {
-  callback = function()
-    Snacks.explorer({ enter = false })
-  end,
-})
-]]--
+-- Toggle explorer on startup
+-- vim.api.nvim_create_autocmd("VimEnter", {
+--   callback = function()
+--     Snacks.explorer({ enter = false })
+--   end,
+-- })

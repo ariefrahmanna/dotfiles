@@ -17,10 +17,10 @@ vim.keymap.set("v", "<S-Tab>", "<gv")
 -- Delete overlapping keymap
 vim.keymap.del('n', 'gc')
 
--- Tabs (for the plugin bufferline.nvim)
-vim.keymap.set("n", "<Tab>", "<Cmd>BufferLineCycleNext<CR>")
-vim.keymap.set("n", "<S-Tab>", "<Cmd>BufferLineCyclePrev<CR>")
-vim.keymap.set("n", "<A-c>", "<Cmd>bdelete<CR>")
+-- Buffers
+vim.keymap.set("n", "<Tab>", "<Cmd>bnext<CR>", { desc = "Next Buffer" })
+vim.keymap.set("n", "<S-Tab>", "<Cmd>bprevious<CR>", { desc = "Previous Buffer" })
+vim.keymap.set("n", "<A-c>", "<Cmd>bdelete<CR>", { desc = "Delete Buffer" })
 
 -- Close notification (for the plugin noice.nvim)
 vim.keymap.set("n", "<Esc>", "<Cmd>Noice dismiss<CR>")

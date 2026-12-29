@@ -23,7 +23,7 @@ cd ~/dotfiles
 
 2. Prepare target directories
 
-Pre-create ~/.config so Stow links individual app folders (~/.config/nvim) instead of folding the entire directory:
+Pre-create `~/.config` so Stow links individual app folders instead of folding the entire directory:
 
 ```sh
 mkdir -p ~/.config

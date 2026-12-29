@@ -1,0 +1,5 @@
+cursor-style = block
+# fullscreen = true
+font-family = "JetBrainsMono Nerd Font"
+font-size = 12
+font-feature = -calt, -liga, -dlig

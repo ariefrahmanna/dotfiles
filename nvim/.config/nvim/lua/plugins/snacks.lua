@@ -12,7 +12,7 @@ return {
     image = { enabled = true },
     indent = { enabled = true },
     lazygit = { enabled = true },
-    -- input = { enabled = true },
+    input = { enabled = true },
     picker = {
       sources = {
         files = { hidden = true },
@@ -26,8 +26,9 @@ return {
       },
     },
     notifier = { enabled = true },
+    notify = { enabled = true },
     quickfile = { enabled = true },
-    -- scope = { enabled = true },
+    scope = { enabled = true },
     scroll = { enabled = true },
     statuscolumn = {
       enabled = true,
@@ -43,7 +44,8 @@ return {
       refresh = 50,
     },
     terminal = { enabled = true },
-    -- words = { enabled = true },
+    toggle = { enabled = true },
+    words = { enabled = true },
   },
   keys = {
     -- Top Pickers & Explorer

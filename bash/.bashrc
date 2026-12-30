@@ -16,18 +16,32 @@ git_prompt() {
     command -v git >/dev/null 2>&1 || return
 
     local branch flags="" ahead behind
+    local c_reset=$'\033[0m'
+    local c_branch=$'\033[1;96m'
+    local c_dirty=$'\033[1;91m'     # Bright red for unstaged changes (*)
+    local c_staged=$'\033[1;92m'    # Bright green for staged changes (+)
+    local c_untracked=$'\033[1;93m' # Bright yellow for untracked files (?)
+    local c_ahead=$'\033[1;95m'     # Bright magenta for commits ahead of upstream
+    local c_behind=$'\033[1;94m'    # Bright blue for commits behind upstream
+
+    # Get current branch name, or fall back to short commit hash in detached HEAD; exit if not a repo.
     branch=$(git symbolic-ref --short HEAD 2>/dev/null || git rev-parse --short HEAD 2>/dev/null) || return
 
-    # Upstream divergence
+    # Working tree and index status flags.
+    git diff --quiet --ignore-submodules 2>/dev/null || flags+="${c_dirty}*${c_branch}"
+    git diff --cached --quiet --ignore-submodules 2>/dev/null || flags+="${c_staged}+${c_branch}"
+    [ -n "$(git ls-files --others --exclude-standard 2>/dev/null)" ] && flags+="${c_untracked}?${c_branch}"
+
+    # Upstream divergence (ahead / behind @{u}).
     if read -r behind ahead < <(git rev-list --left-right --count '@{u}...HEAD' 2>/dev/null); then
-        [ "${ahead:-0}" -gt 0 ] && flags+="↑${ahead}"
-        [ "${behind:-0}" -gt 0 ] && flags+="↓${behind}"
+        [ "${ahead:-0}" -gt 0 ] && flags+="${c_ahead}↑${ahead}${c_branch}"
+        [ "${behind:-0}" -gt 0 ] && flags+="${c_behind}↓${behind}${c_branch}"
     fi
 
-    printf ' (%s%s)' "$branch" "$flags"
+    printf ' %s(%s%s%s)%s' "$c_branch" "$branch" "$flags" "$c_branch" "$c_reset"
 }
 
-PS1="\[\033[1;92m\]\u\[\033[0m\]@\[\033[1;94m\]\h \[\033[1;93m\]\w\[\033[1;96m\]\$(git_prompt)\[\033[0m\]\n\[\033[1;97m\]\$ \[\033[0m\]"
+PS1="\[\033[1;92m\]\u\[\033[0m\]@\[\033[1;94m\]\h \[\033[1;93m\]\w\$(git_prompt)\n\[\033[1;97m\]\$ \[\033[0m\]"
 
 # --- Colors & Aliases ---
 if [ -x /usr/bin/dircolors ]; then

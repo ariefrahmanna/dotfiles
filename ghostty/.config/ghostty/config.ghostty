@@ -5,5 +5,5 @@ font-size = 12
 font-feature = -calt, -liga, -dlig
 
 # for tmux
-command = tmux new-session -A -s main
+# command = tmux new-session -A -s main  # open tmux on startup
 copy-on-select = false

@@ -26,6 +26,13 @@ vim.opt.fileencoding = 'utf-8' -- Set file encoding to UTF-8
 vim.opt.swapfile = false -- Disables swapfile
 vim.opt.sidescrolloff = 8 -- minimal number of screen columns either side of cursor if wrap is `false`
 
+-- For folding functions
+vim.o.foldmethod = 'expr'
+vim.o.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+vim.o.foldlevel = 99
+vim.o.foldlevelstart = 99
+vim.o.foldenable = true   -- sometimes omitted, defaults to true
+
 -- Additionals
 -- vim.opt.shiftwidth = 4 -- the number of spaces inserted for each indentation
 -- vim.opt.tabstop = 4 -- insert n spaces for a tab

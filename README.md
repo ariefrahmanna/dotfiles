@@ -17,7 +17,7 @@ Each top-level directory is a Stow package mirroring `$HOME`.
 1. Clone the repository
 
 ```sh
-git clone https://github.com/some-user-name/dotfiles.git ~/dotfiles
+git clone https://github.com/ariefrahmanna/dotfiles.git ~/dotfiles
 cd ~/dotfiles
 ```
 

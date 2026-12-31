@@ -11,7 +11,7 @@ vim.opt.smartcase = true -- smart case
 vim.wo.signcolumn = 'yes' -- Keep signcolumn on by default
 vim.opt.backup = false -- Disables creating backup file
 vim.opt.writebackup = false -- Disables creating backup file on start
-vim.opt.wrap = false -- Display lines as one long line
+vim.opt.wrap = true -- Enable line wrapping
 vim.opt.list = true -- Displays white character
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' } -- Sets how whitespace certain characters are displayed
 vim.opt.inccommand = 'split' -- Preview substitutions live

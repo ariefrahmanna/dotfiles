@@ -3,8 +3,9 @@ set number
 set relativenumber
 set nowrap
 set numberwidth=5
-highlight LineNrAbove ctermfg=grey
-highlight LineNrBelow ctermfg=grey
+
+" Set line number color to grey
+highlight LineNr ctermfg=grey
 
 set clipboard=unnamedplus
 set shortmess-=S

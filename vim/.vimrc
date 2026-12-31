@@ -48,7 +48,7 @@ set completeopt=menu,menuone,noselect
 " Show invisible characters (like spaces, tabs, etc.)
 set list
 set listchars=tab:→\ ,trail:·
-set fillchars=eob:\ 
+set fillchars=eob:\
 
 " Enable auto-saving of files (for changes)
 set autowrite
@@ -65,14 +65,14 @@ set noerrorbells
 set novisualbell
 set t_vb=
 
-" custom command to remove carriage return (displayed as ^M)
+" Custom command to remove carriage return (displayed as ^M)
 command! RemoveCR %s/\r//g
 
-" converts tabs to spaces
+" Converts tabs to spaces
 command! Tabs4space %s/\t/    /g
 command! Tabs2space %s/\t/  /g
 
-" sets space indentation
+" Sets space indentation
 command! Tabs2 set et ts=2 sw=2 sts=2
 command! Tabs4 set et ts=4 sw=4 sts=4
 

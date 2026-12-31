@@ -77,7 +77,7 @@ command! Tabs2 set et ts=2 sw=2 sts=2
 command! Tabs4 set et ts=4 sw=4 sts=4
 
 " Normal mode keybindings
-nnoremap <Esc> <Cmd>nohlsearch<CR>
+nnoremap <F3> <Cmd>nohlsearch<CR>
 nnoremap dd "_dd
 nnoremap p "+p
 nnoremap P "+P

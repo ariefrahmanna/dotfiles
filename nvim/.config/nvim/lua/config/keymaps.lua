@@ -21,6 +21,3 @@ vim.keymap.del('n', 'gc')
 vim.keymap.set("n", "<Tab>", "<Cmd>bnext<CR>", { desc = "Next Buffer" })
 vim.keymap.set("n", "<S-Tab>", "<Cmd>bprevious<CR>", { desc = "Previous Buffer" })
 vim.keymap.set("n", "<A-c>", "<Cmd>bdelete<CR>", { desc = "Delete Buffer" })
-
--- Close notification (for the plugin noice.nvim)
-vim.keymap.set("n", "<Esc>", "<Cmd>Noice dismiss<CR>")

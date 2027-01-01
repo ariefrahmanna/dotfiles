@@ -24,4 +24,9 @@ return {
       require("mini.icons").setup()
     end,
   },
+  {
+    "nvim-mini/mini.tabline",
+    version = false,
+    opts = {},
+  },
 }

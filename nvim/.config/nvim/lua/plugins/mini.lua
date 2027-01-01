@@ -18,11 +18,6 @@ return {
     "nvim-mini/mini.icons",
     version = false,
     opts = {},
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("mini.icons").setup()
-    end,
   },
   {
     "nvim-mini/mini.tabline",
